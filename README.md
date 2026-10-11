@@ -1,37 +1,39 @@
-# Event Pass: multi-programme registration, flier and certificate platform
+# My Event by Pundit
 
-Static site (`index.html`) + Supabase backend (already live: database, security rules and the `manage-organisers` edge function).
+A multi-programme event platform: attendee registration, approvals, and downloadable "I will be attending" fliers and certificates. Static site (`index.html`) plus a Supabase backend (already live: database, security rules and the `manage-organisers` edge function).
 
 ## Roles
-**Super admin** (ajibadei75@gmail.com): full control. Creates and deletes programmes, sets each programme's attendee limit, enabled features (flier / certificate), status (active / suspended) and organiser; creates, suspends, resets and deletes organiser accounts; deletes attendees; sees every programme and the full audit log; can manage any programme.
-**Organiser (admin)**: sees and manages only the programmes assigned to them: event details, branding, flier and certificate designers, registration open/close, approving, revoking and setting access for attendees, CSV export, announcements and their programme's activity log. Organisers cannot: create or delete programmes, exceed the limit set by the super admin, use a feature the super admin turned off, delete attendees, see other programmes, or manage accounts.
-**Attendees**: register on a programme link and use that programme's portal.
+- **Super admin** (full control): creates and deletes programmes; sets each programme's attendee limit, enabled features (flier, certificate, platform watermark), status (active or suspended) and organiser; creates, suspends, resets and deletes organiser accounts; deletes attendees; sees every programme and the full audit log.
+- **Organiser** (limited): manages only the programmes assigned to them: event details, their own logo, colours and font, flier and certificate designers, registration open or close, approvals, per-attendee access, CSV export, announcements and their activity log. Organisers cannot create or delete programmes, exceed their limit, use a disabled feature, delete attendees, see other programmes or manage accounts.
+- **Attendees**: register on a programme link and use that programme's portal.
 
 ## Links
-- Platform home: `/`  |  Admin sign-in (both roles): `/admin`
-- Each programme: registration `/e/<link-name>` and attendee portal `/e/<link-name>/portal`
+Home `/`  |  Admin sign-in (both roles) `/admin`  |  Programme registration `/e/<link-name>`  |  Attendee portal `/e/<link-name>/portal`
 
-## First steps (super admin)
-1. Sign in at `/admin` with ajibadei75@gmail.com (temporary password `Synalyx#Admin2026`) and change it on a programme's Overview tab.
-2. Organisers tab: create an organiser (name, email, temporary password) and share the details with them.
-3. Programmes tab: create a programme, pick its organiser, limit and features. Share the registration link.
-4. A demo programme `synalyx-demo` exists (delete it when not needed).
+## First steps
+1. Sign in at `/admin` with the super admin email and the temporary password you were given, then change it (open a programme, Overview, Change password).
+2. Organisers tab: add organisers (name, email, temporary password) and share the details with them.
+3. Programmes tab: create a programme, choose its organiser, limit and features, then share its link. A `demo-event` programme exists for trying things out; delete it when done.
+4. Organisers upload their logo and choose colours and font in the Event tab, then design their flier and certificate.
+
+## Branding
+The platform name is "My Event by Pundit" and appears as a faint page watermark, a "Powered by" footer and a small line at the bottom of generated fliers and certificates. The super admin can switch the document watermark off per programme (Programmes, Edit). Each programme's own logo and colours apply to its pages and documents. The platform name and default palette are set by `BRAND` and the CSS variables at the top of `index.html`.
+
+## Configuration
+In `index.html`, `CFG` holds the Supabase URL and the public anon key (public by design; protection comes from database rules) and an optional default WhatsApp number (each programme can set its own in the Event tab).
 
 ## Deploy
-Vercel: `vercel --prod` (uses `vercel.json`). Netlify: drag the folder in (uses `netlify.toml`). Install as an app (HTTPS is required, which Vercel and Netlify provide):
-- Android (Chrome, Edge, Samsung Internet) and Windows/Mac/Linux Chrome or Edge: tap the Install button in the header or the install card shown on a return visit.
-- iPhone/iPad: open in Safari, Share, Add to Home Screen. Mac Safari: File, Add to Dock.
-- Opening a programme link and installing from there creates an app that opens that programme (best effort; iOS always uses the page you are on).
-- Firefox on desktop does not support installing web apps; the site still works in the browser.
+Vercel: `vercel --prod` (uses `vercel.json`). Netlify: drag the folder in (uses `netlify.toml`). HTTPS is required for installing; both provide it.
+Install as an app: Chrome or Edge (Android, Windows, Mac, Linux): Install button in the header. iPhone and iPad: Safari, Share, Add to Home Screen. Mac Safari: File, Add to Dock. Firefox desktop cannot install web apps.
 
 ## Security notes
-- Rules are enforced in the database (row level security), not only in the page. Every change to attendees, settings and programmes by an admin is recorded in the audit log by the database.
-- Templates are served only to approved attendees with access and, for certificates, only after release.
-- Attendees are identified by email only. Anyone who knows an approved attendee's email can download their documents.
-- The service key lives only inside the edge function. Enable leaked-password protection in Supabase (Authentication > Passwords).
-- Database definitions are in Supabase Dashboard > Database > Migrations.
+- Rules are enforced in the database. Every admin change to attendees, settings and programmes is logged by the database.
+- Templates reach only approved attendees with access (certificates only after release).
+- Attendees are identified by email only; anyone who knows an approved attendee's email can download their documents.
+- The service key lives only inside the edge function. Enable leaked-password protection in Supabase (Authentication, Passwords).
+- Database definitions: Supabase Dashboard, Database, Migrations.
 
 ## Limitations
+- Not yet available: scheduled registration windows and CSV import.
 - Alerts reach admins while the app or tab is open or in the background; alerts to a fully closed app need a push server (not included).
-- No built-in email sending (invites are by sharing the password); no rate limiting on public registration.
-- Branding of the platform home and install icon is fixed; branding is per programme.
+- No email sending (share organiser passwords yourself) and no rate limiting on public registration.

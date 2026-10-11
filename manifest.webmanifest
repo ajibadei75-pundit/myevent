@@ -1,8 +1,8 @@
 {
  "id": "/",
- "name": "Event Pass",
- "short_name": "Event Pass",
- "description": "Programme registration, flier and certificate platform.",
+ "name": "My Event by Pundit",
+ "short_name": "My Event",
+ "description": "Event registration, flier and certificate platform.",
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
@@ -15,8 +15,8 @@
   "events",
   "productivity"
  ],
- "background_color": "#faf3da",
- "theme_color": "#203a6e",
+ "background_color": "#f6f3f7",
+ "theme_color": "#7a1f4f",
  "icons": [
   {
    "src": "/icon-192.png",
