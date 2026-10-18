@@ -2,10 +2,26 @@
 
 A multi-programme event platform: attendee registration, approvals, and downloadable "I will be attending" fliers and certificates. Static site (`index.html`) plus a Supabase backend (already live: database, security rules and the `manage-organisers` edge function).
 
+## Project structure
+```
+index.html              page shell (loads the files below)
+assets/css/app.css      all styles
+assets/js/app.js        all application code
+sw.js                   service worker (offline, caching, push, badges)
+manifest.webmanifest    PWA manifest
+offline.html            shown when there is no connection
+icons/                  app icons, maskable icon, notification badge, logo
+vercel.json netlify.toml  hosting config (rewrites all paths to index.html)
+```
+Backend (already live in Supabase): database with row level security, edge functions `manage-organisers` (accounts) and `send-push` (notifications).
+
 ## Roles
-- **Super admin** (full control): creates and deletes programmes; sets each programme's attendee limit, enabled features (flier, certificate, platform watermark), status (active or suspended) and organiser; creates, suspends, resets and deletes organiser accounts; deletes attendees; sees every programme and the full audit log.
+- **Super admin** (one only, full control): creates and deletes programmes; sets each programme's attendee limit, enabled features (flier, certificate, platform watermark), status and organiser; creates accounts and sets, resets or renews their passwords (generate button, require-change-at-next-sign-in flag, optional validity period in days); suspends, reactivates and deletes organisers; deletes attendees; sees every programme and the full audit log. The database allows only one super admin, who cannot be demoted, suspended or deleted.
 - **Organiser** (limited): manages only the programmes assigned to them: event details, their own logo, colours and font, flier and certificate designers, registration open or close, approvals, per-attendee access, CSV export, announcements and their activity log. Organisers cannot create or delete programmes, exceed their limit, use a disabled feature, delete attendees, see other programmes or manage accounts.
 - **Attendees**: register on a programme link and use that programme's portal.
+
+## Passwords
+Super admins set or renew any organiser's password in Accounts. By default the person must choose a new password at their next sign-in. If a validity period is set, they are asked for a new password when it expires. Everyone can change their own password under My account. Account changes are written to the audit log.
 
 ## Links
 Home `/`  |  Admin sign-in (both roles) `/admin`  |  Programme registration `/e/<link-name>`  |  Attendee portal `/e/<link-name>/portal`
@@ -24,7 +40,7 @@ In `index.html`, `CFG` holds the Supabase URL and the public anon key (public by
 
 ## Deploy
 Vercel: `vercel --prod` (uses `vercel.json`). Netlify: drag the folder in (uses `netlify.toml`). HTTPS is required for installing; both provide it.
-Install as an app: Chrome or Edge (Android, Windows, Mac, Linux): Install button in the header. iPhone and iPad: Safari, Share, Add to Home Screen. Mac Safari: File, Add to Dock. Firefox desktop cannot install web apps.
+Progressive Web App: installable, works offline after the first visit (an offline page shows when there is no connection), updates itself and tells you when a new version is ready. Install: Chrome or Edge (Android, Windows, Mac, Linux): Install button in the header. iPhone and iPad: Safari, Share, Add to Home Screen. Mac Safari: File, Add to Dock. Firefox desktop cannot install web apps.
 
 ## Security notes
 - Rules are enforced in the database. Every admin change to attendees, settings and programmes is logged by the database.
@@ -35,5 +51,15 @@ Install as an app: Chrome or Edge (Android, Windows, Mac, Linux): Install button
 
 ## Limitations
 - Not yet available: scheduled registration windows and CSV import.
-- Alerts reach admins while the app or tab is open or in the background; alerts to a fully closed app need a push server (not included).
+- Push alerts go to organisers and the super admin only.
 - No email sending (share organiser passwords yourself) and no rate limiting on public registration.
+
+## Fonts
+Organisers choose from 19 fonts (Inter, Roboto, Open Sans, Lato, Nunito, Montserrat, Poppins, Raleway, DM Sans, Space Grotesk, Playfair Display, Merriweather, Lora, Cormorant Garamond, Oswald, Bebas Neue, Great Vibes, Dancing Script, Pacifico) for their pages, flier and certificate text. Script and display fonts are used for headings and documents while body text stays in Inter for readability. Fonts load from Google Fonts.
+
+## Android install and notifications
+- Open the site in Chrome on Android over HTTPS. Tap Install app in the header, the install card, or Chrome's menu (three dots), Install app. The app then appears in the app drawer and opens full screen.
+- Organisers and the super admin: sign in, then tap Enable notifications. Each new registration sends a push notification (even when the app is closed) and updates the app icon badge with the number waiting for approval. Opening the app also refreshes the badge. Sign-out turns alerts off for that device.
+- Attendees: a badge and message appear when they open or return to the app after approval or certificate release. Push to attendees is not included.
+- iPhone and iPad need iOS 16.4 or newer, the app added to the Home Screen, and notifications allowed.
+- The app icon badge may appear as a dot on some Android launchers rather than a number.
