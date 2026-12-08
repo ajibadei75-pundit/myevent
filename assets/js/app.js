@@ -396,3 +396,9 @@ function guideView(p){
  }
  p.innerHTML=html;
 }
+
+// ===== Show / hide password on every password field =====
+const addEye=i=>{if(i.dataset.eye)return;i.dataset.eye=1;const w=document.createElement('div');w.className='pwwrap';i.parentNode.insertBefore(w,i);w.appendChild(i);
+ const b=document.createElement('button');b.type='button';b.className='eye';b.textContent='Show';b.setAttribute('aria-label','Show password');
+ b.onclick=()=>{const hide=i.type==='password';i.type=hide?'text':'password';b.textContent=hide?'Hide':'Show';b.setAttribute('aria-label',hide?'Hide password':'Show password')};w.appendChild(b)};
+new MutationObserver(()=>document.querySelectorAll('input[type=password]').forEach(addEye)).observe(document.body,{childList:true,subtree:true});

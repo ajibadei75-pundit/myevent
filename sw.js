@@ -1,4 +1,4 @@
-const V='mebp-v14',SHELL=['/index.html','/offline.html','/manifest.webmanifest','/assets/css/app.css','/assets/js/app.js','/icons/icon-192.png','/icons/icon-512.png'],CDN=['cdn.jsdelivr.net','cdnjs.cloudflare.com','fonts.googleapis.com','fonts.gstatic.com'];
+const V='mebp-v15',SHELL=['/index.html','/offline.html','/manifest.webmanifest','/assets/css/app.css','/assets/js/app.js','/icons/icon-192.png','/icons/icon-512.png'],CDN=['cdn.jsdelivr.net','cdnjs.cloudflare.com','fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
