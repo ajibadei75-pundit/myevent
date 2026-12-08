@@ -118,3 +118,49 @@ thead th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(
 .ev-bar{height:8px;border-radius:99px;background:var(--b);overflow:hidden;margin:10px auto 8px;max-width:360px}
 .ev-bar i{display:block;height:100%;width:100%;background:var(--a);border-radius:99px;transition:width .25s linear}
 @media(max-width:480px){.ev-head{flex-direction:column;align-items:flex-start;padding:18px}.ev-day{width:68px;height:68px}.ev-day strong{font-size:30px}.ev-body{padding:20px 14px}.ev-logo{width:52px;height:52px}}
+
+/* ===== Responsive and touch audit fixes ===== */
+/* Long emails and names wrap instead of pushing the layout sideways */
+td,th,.card p,.card h3,label{overflow-wrap:anywhere}
+.scroll{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+/* Hover lift only on devices that really hover (avoids sticky hover on phones) */
+@media(hover:hover){.grid>.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(20,33,61,.13)}}
+@media(hover:none){.grid>.card{transition:none}.btn:active:not(:disabled){transform:scale(.97)}}
+/* Header: wraps cleanly, brand truncates, every link is a 44px target */
+.top{row-gap:8px}
+.brand{min-width:0;flex:1 1 auto}
+.brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60vw}
+.top nav{min-width:0}
+.top nav a,.top nav .btn{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:700px){.top nav{justify-content:flex-start;flex-wrap:wrap;gap:4px 6px}.top nav .btn{min-height:44px}}
+/* Touch targets: 44px buttons, tabs, selects and checkboxes on touch screens */
+@media(pointer:coarse){
+ .btn,.btn.sm{min-height:44px}
+ .tabs .btn{min-height:44px}
+ td select,td input[type=checkbox],th input[type=checkbox]{min-height:44px;width:auto}
+ td input[type=checkbox],th input[type=checkbox]{width:24px;height:24px}
+ .chk input{width:24px;min-height:24px}
+}
+/* Install prompt sits above the home bar and never covers the whole screen */
+#ib{max-width:min(520px,calc(100vw - 32px));bottom:calc(12px + env(safe-area-inset-bottom))}
+@media(max-width:480px){#ib{left:12px;right:12px;padding:14px}#ib .row .btn{flex:1 1 120px}}
+/* Phones: stacked, full-width primary actions and readable spacing */
+@media(max-width:700px){
+ .row .btn{width:auto}
+ .card .row:last-child .btn:only-child{width:100%}
+ .hero p{max-width:none}
+ .grid{gap:12px}
+}
+/* Narrow phones (320 to 360px): smallest fit */
+@media(max-width:360px){
+ .top nav a{padding:6px 6px;font-size:13px}
+ .brand img{height:32px}
+ .card{padding:14px}
+ h1{font-size:22px}
+}
+/* Tablets: two-column grids and comfortable reading width */
+@media(min-width:701px) and (max-width:1024px){.wrap{padding:24px 20px 48px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* iPhone notch and home bar: keep content and the fixed install bar clear */
+@supports(padding:max(0px)){.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}}
+/* Landscape phones: header shorter so content has room */
+@media(max-height:500px) and (orientation:landscape){.top{padding-top:8px;padding-bottom:8px}.hero{padding:16px 20px}}

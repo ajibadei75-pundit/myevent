@@ -68,3 +68,21 @@ Organisers choose from 19 fonts (Inter, Roboto, Open Sans, Lato, Nunito, Montser
 - Organisers open Attendance, then Check-in staff, and give a staff member a login (email and temporary password). Staff sign in at /admin and go straight to Attendance.
 - Staff can show the QR code and PIN, confirm or reject check-ins and mark people present. They cannot approve registrations, edit sessions, change rules or see other programmes.
 - Codes change every 30 seconds and check-in closes at the end of the grace period.
+
+## Privacy model
+- The super admin manages the platform: creates and suspends programmes and organisers, sets limits and features, resets passwords and removes accounts. The super admin cannot open a programme's attendees, sessions, check-ins, documents or event activity. The database enforces this.
+- Organisers see only their own programmes. Check-in staff see only the programme they were given, and can't change settings.
+- Attendees see only the sessions and check-in times they need. Public session listings show titles and times only.
+- The audit log records account and programme changes for the super admin, and event activity for the organiser of that programme.
+
+## Setting up a session so attendees can check in
+1. Attendance tab: add a session with its start and end time. Mark it mandatory if the certificate requires it.
+2. Check-in opens 10 minutes before the start and closes when the grace period ends. Set the grace period in Attendance rules.
+3. Attendees open the check-in page. Upcoming sessions show when they open. Only sessions that are open can be chosen.
+4. On the day, press Show code on the session. Attendees scan the QR code or type the 6-digit code.
+
+## Least-privilege and brute-force protection (current design)
+- Check-in staff never read attendee records. They see only the email and status of people who checked in to their programme, so phone numbers and approval data are not exposed to them.
+- Attendees see only sessions that are open or upcoming within the next 24 hours. Closed and future-far sessions are hidden.
+- After 5 wrong codes for one email, check-in for that email is locked for 10 minutes. This limits guessing a 6-digit code during a session.
+- Codes expire every 30 seconds and are accepted for about a minute, so a screenshot is useless once the window passes.
