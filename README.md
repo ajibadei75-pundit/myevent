@@ -86,3 +86,35 @@ Organisers choose from 19 fonts (Inter, Roboto, Open Sans, Lato, Nunito, Montser
 - Attendees see only sessions that are open or upcoming within the next 24 hours. Closed and future-far sessions are hidden.
 - After 5 wrong codes for one email, check-in for that email is locked for 10 minutes. This limits guessing a 6-digit code during a session.
 - Codes expire every 30 seconds and are accepted for about a minute, so a screenshot is useless once the window passes.
+
+## "I will attend" flier: photos and standards
+- **Who can upload a photo:** the flier designer has "Who can upload their photo". Choose every approved attendee, or only the people you allow. In the Attendees tab, the Photo upload column (or Allow photo / Block photo for selected people) overrides the default for each person.
+- **Placeholder:** an attendee without photo permission still downloads the flier with the placeholder area and their name.
+- **Photo rules shown to attendees:** JPEG, PNG or WebP; at least 600 by 600 pixels; under 15 MB; clear, front-facing, good light. The photo is processed on the device and never uploaded.
+- **Public events:** only the attendee's own photo is used. Do not allow photos of other people, and keep the default on "Only attendees I allow" if you're unsure. Keep fliers unlisted; they are downloadable only by approved attendees.
+- **Print:** the flier is generated at the template's size. Use a template of at least 2000 pixels on the long side for good print quality.
+- **Consent:** the portal's photo guidance tells attendees the photo is theirs to use. Keep your own event consent notice on the registration page.
+
+## Approval mode
+- **Default: approve everyone automatically.** Anyone who registers on the link is approved at once, so organisers don't have to approve each person. Their flier and certificate (if eligible) are available straight after registration.
+- **Manual approval:** untick "Approve everyone automatically" in the Event tab to approve each person yourself, in the Attendees tab. Use this for private or restricted events.
+- Approval is set by the server, so an attendee can't approve themselves in either mode.
+- Switching modes affects new registrations only. Use "Approve all pending" to approve people who registered while manual mode was on.
+
+## Attendee limit and waiting list
+- **Limit:** the number of places is the lower of the organiser's limit (Event tab) and the platform limit set by the super admin. Registration closes automatically when the limit is reached.
+- **Race-safe:** the database serialises sign-ups per programme, so two people registering at the same moment cannot take the last place.
+- **Full event:** the registration page shows how many places are left, and when full it offers a waiting list instead of the form.
+- **Waiting list:** organisers see it in Overview or Attendees. Removing a registration frees a place; then press Move to attendees. The person is approved according to the approval setting, and the limit is checked again.
+- **Removing registrations:** organisers can remove registrations in their own programme. The super admin cannot see or remove event data.
+
+## Gender and analysis
+- **Optional:** the registration form has a gender field (Female, Male, Other, or Prefer not to say, which is the default). Only these values are accepted by the database.
+- **Who sees it:** only the organiser of that programme, in Reports. Staff and attendees don't see gender, and the super admin cannot see event data.
+- **Analysis:** Reports shows registrations, approvals, people who attended at least one session, average attendance and certificate eligibility for each group, plus attendance by gender for each session.
+- **Privacy:** any group with fewer than 5 people is hidden (shown as "<5") in the screen views and the gender CSV, so an individual can't be picked out from small numbers.
+- **Use:** gender statistics are for planning and reporting. Don't use them to decide who may attend, get a certificate or receive any benefit.
+
+## Gender (required)
+- Registration requires Male or Female. The database refuses registrations without one of those values.
+- People registered before this change may have no gender or another value. They appear as "Not stated" or "Other" in the analysis.

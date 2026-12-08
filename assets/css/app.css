@@ -164,3 +164,22 @@ td,th,.card p,.card h3,label{overflow-wrap:anywhere}
 @supports(padding:max(0px)){.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}}
 /* Landscape phones: header shorter so content has room */
 @media(max-height:500px) and (orientation:landscape){.top{padding-top:8px;padding-bottom:8px}.hero{padding:16px 20px}}
+
+/* ===== Capacity and waiting list ===== */
+.seat{color:var(--m);font-weight:700;margin:0 0 12px}.seat.few{color:#b45309}
+.seat-full{color:var(--p);font-weight:700;margin:0 0 12px}
+.full{border:1px dashed var(--b);border-radius:14px;padding:16px;margin-top:8px}
+.seatbar{height:10px;border-radius:99px;background:var(--b);overflow:hidden;margin-top:12px}
+.seatbar i{display:block;height:100%;background:var(--p);border-radius:99px;transition:width .4s ease}
+
+/* ===== Gender analysis ===== */
+.gbars{display:grid;gap:12px;margin:12px 0 16px}
+.gbar .gl{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin:4px 0;flex-wrap:wrap}
+.track{height:10px;border-radius:99px;background:var(--b);overflow:hidden}
+.track i{display:block;height:100%;background:var(--p);border-radius:99px;transition:width .4s ease}
+.track i.ok{background:var(--a)}
+
+/* ===== Guide ===== */
+.steps{margin:0;padding-left:0;list-style:none;display:grid;gap:10px;counter-reset:s}
+.steps li{padding-left:0;line-height:1.5}
+.steps strong{color:var(--p)}
