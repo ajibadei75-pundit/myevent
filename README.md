@@ -63,3 +63,8 @@ Organisers choose from 19 fonts (Inter, Roboto, Open Sans, Lato, Nunito, Montser
 - Attendees: a badge and message appear when they open or return to the app after approval or certificate release. Push to attendees is not included.
 - iPhone and iPad need iOS 16.4 or newer, the app added to the Home Screen, and notifications allowed.
 - The app icon badge may appear as a dot on some Android launchers rather than a number.
+
+## Check-in staff and attendance
+- Organisers open Attendance, then Check-in staff, and give a staff member a login (email and temporary password). Staff sign in at /admin and go straight to Attendance.
+- Staff can show the QR code and PIN, confirm or reject check-ins and mark people present. They cannot approve registrations, edit sessions, change rules or see other programmes.
+- Codes change every 30 seconds and check-in closes at the end of the grace period.

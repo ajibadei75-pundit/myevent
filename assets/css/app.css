@@ -71,3 +71,50 @@ thead th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(
 .toast{border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
 .skip{position:absolute;left:-999px;top:8px;background:var(--p);color:#fff;padding:8px 16px;border-radius:8px;z-index:20}.skip:focus{left:8px}
 .card h3{margin-bottom:8px}.muted{font-size:15px}
+
+/* ===== Phone fit, buttons, check-in and code display ===== */
+.btn{white-space:normal;text-wrap:balance;max-width:100%;line-height:1.25;min-height:44px}
+.btn.sm{min-height:40px}
+.otp{font-size:28px;letter-spacing:.35em;text-align:center;font-variant-numeric:tabular-nums;font-weight:700;padding-left:.35em}
+.qrbox{display:grid;place-items:center;background:#fff;padding:16px;border-radius:18px;margin:12px auto;width:max-content;max-width:100%;box-shadow:var(--sh)}
+.qrbox img,.qrbox canvas{max-width:100%;height:auto;display:block}
+.code{font-size:clamp(40px,11vw,76px);font-weight:700;letter-spacing:.16em;color:var(--p);margin:8px 0;font-variant-numeric:tabular-nums;text-align:center}
+.live{text-align:center}.live .row{justify-content:center}
+.card>h3:first-child{margin-top:0}
+@media(max-width:700px){
+ .wrap{padding:16px 12px 48px}
+ .card{padding:16px;border-radius:16px}
+ .grid{grid-template-columns:1fr;gap:12px}
+ .hero{padding:24px 20px;border-radius:16px}
+ h1{font-size:24px}h2{font-size:20px}
+ .row{gap:8px}.row>input,.row>select{min-width:0;width:100%}
+ .row .btn{flex:1 1 140px}
+ .top{padding:10px 12px;gap:8px}.brand span{font-size:15px}
+ .top nav a{padding:6px 8px;font-size:14px}
+ .tabs{margin-inline:-12px;padding:6px 12px;border-radius:14px}
+ .tabs .btn{min-height:40px}
+ table{min-width:560px}
+ .otp{font-size:24px}
+}
+@media(max-width:360px){.btn{font-size:15px;padding:8px 12px}.top nav{gap:4px}}
+
+/* ===== Room check-in display ===== */
+.ev{background:var(--c);border:1px solid var(--b);border-radius:22px;overflow:hidden;box-shadow:var(--sh);margin-bottom:16px;text-align:center}
+.ev-head{display:flex;gap:18px;align-items:center;color:#fff;padding:22px 24px;text-align:left;background:linear-gradient(135deg,var(--p),color-mix(in srgb,var(--p) 60%,var(--a)))}
+.ev-head h3{color:#fff;margin:2px 0 0;font-size:clamp(20px,4vw,26px)}
+.ev-org{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.ev-time{margin:6px 0 0;opacity:.92;font-size:14px}
+.ev-day{flex:none;width:80px;height:80px;border-radius:22px;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ev-day span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.ev-day strong{font-size:38px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.ev-body{padding:24px 20px 22px}
+.ev-cap{margin:0 0 14px;font-weight:700;font-size:18px}
+.ev-qr{position:relative;width:max-content;max-width:100%;margin:0 auto;background:#fff;padding:16px;border-radius:24px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 16px 32px -16px rgba(29,20,38,.35)}
+.ev-qr #qb{line-height:0}
+.ev-qr canvas,.ev-qr img#qb-img{display:block;max-width:100%;height:auto;width:248px}
+.ev-logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;object-fit:contain;border-radius:16px;background:#fff;padding:6px;box-shadow:0 0 0 3px #fff,0 4px 12px rgba(0,0,0,.18)}
+.ev-or{color:var(--m);margin:18px 0 2px;font-size:14px}
+.ev-code{font-size:clamp(40px,11vw,68px);font-weight:700;letter-spacing:.16em;color:var(--p);margin:4px 0 10px;font-variant-numeric:tabular-nums;padding-left:.16em}
+.ev-bar{height:8px;border-radius:99px;background:var(--b);overflow:hidden;margin:10px auto 8px;max-width:360px}
+.ev-bar i{display:block;height:100%;width:100%;background:var(--a);border-radius:99px;transition:width .25s linear}
+@media(max-width:480px){.ev-head{flex-direction:column;align-items:flex-start;padding:18px}.ev-day{width:68px;height:68px}.ev-day strong{font-size:30px}.ev-body{padding:20px 14px}.ev-logo{width:52px;height:52px}}
