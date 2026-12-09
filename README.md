@@ -118,3 +118,14 @@ Organisers choose from 19 fonts (Inter, Roboto, Open Sans, Lato, Nunito, Montser
 ## Gender (required)
 - Registration requires Male or Female. The database refuses registrations without one of those values.
 - People registered before this change may have no gender or another value. They appear as "Not stated" or "Other" in the analysis.
+
+## Check-in codes: how long each code lasts
+- The code changes every 10 minutes by default. Set 1 to 15 minutes in Attendance rules, under "Code changes every".
+- A code stays valid for its own window and the one before it, so people who scan just before a change are not turned away.
+- Keep the code on screen only during check-in. Shorter windows make a shared code useless sooner; longer windows make sharing easier.
+- Wrong codes lock that person's check-in for 10 minutes after 5 attempts.
+
+## Security headers
+- Vercel and Netlify send these on every page: HSTS, no framing (X-Frame-Options DENY), no MIME sniffing, a strict referrer policy, disabled camera, microphone, location and payment access, and a Content Security Policy that only loads scripts and styles from this site, the Supabase project, jsDelivr, cdnjs and Google Fonts.
+- Any new external script or font must be added to the Content-Security-Policy in vercel.json and netlify.toml before it will load.
+- For abuse from the internet (flooding registrations), add rate limiting at the host (Vercel Firewall or Cloudflare) as well as the database limits.
